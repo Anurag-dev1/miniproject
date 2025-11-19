@@ -1,0 +1,212 @@
+
+:root {
+    --primary-color: #7B3F00; /* temple brown */
+    --secondary-color: #E5C07B; /* gold */
+    --text-color: #3B2B18; /* readable dark text */
+    --accent-color: #A0522D; /* deep brown */
+    --muted: #7A5E3E;
+    --glass: rgba(255,255,255,0.06);
+    --heading-font: 'Merriweather', 'Georgia', serif;
+    --body-font: 'Montserrat', Arial, sans-serif;
+}
+
+body {
+    background: #F9F6F2 url('https://www.transparenttextures.com/patterns/mandala.png');
+    color: var(--text-color);
+    -webkit-font-smoothing: antialiased;
+    font-family: var(--body-font);
+    line-height: 1.7;
+}
+
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+.bg-secondary {
+    background-color: var(--secondary-color) !important;
+}
+.border-temple {
+    border: 3px solid var(--secondary-color) !important;
+    border-radius: 10px;
+}
+
+
+.text-primary { color: var(--primary-color) !important; }
+.text-secondary { color: var(--secondary-color) !important; }
+.text-accent { color: var(--accent-color) !important; }
+
+/* Make muted text light on dark background */
+.text-muted { color: var(--muted) !important; }
+
+/* Ensure cards and accordion content use readable light text by default */
+
+.card, .card-body, .accordion-body, .lead {
+    color: var(--text-color) !important;
+    font-family: var(--body-font);
+}
+
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--secondary-color), #F9F6F2) !important;
+    border: 2px solid var(--accent-color) !important;
+    color: var(--text-color) !important;
+    font-family: var(--heading-font);
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(123,63,0,0.10);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(123,63,0,0.18);
+    background: linear-gradient(90deg, #E5C07B, #F9F6F2) !important;
+}
+
+
+/* Navbar */
+.navbar-custom {
+    background: var(--primary-color) !important;
+    border-bottom: 3px solid var(--secondary-color);
+    box-shadow: 0 8px 24px rgba(123,63,0,0.10);
+}
+.navbar-custom .navbar-brand {
+    color: var(--secondary-color) !important;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+.navbar-custom .nav-link {
+    color: var(--secondary-color) !important;
+    font-family: var(--heading-font);
+    font-weight: 500;
+    transition: color .15s ease;
+}
+.navbar-custom .nav-link:hover {
+    color: var(--accent-color) !important;
+}
+
+
+/* Typography */
+h1, h2, h3, h4 {
+    font-family: var(--heading-font);
+    letter-spacing: 0.2px;
+    color: var(--primary-color);
+}
+h1 { font-size: 2.6rem; margin-bottom: .35rem; }
+h2 { font-size: 1.8rem; margin-bottom: .6rem; }
+
+/* Hero / panoramic styles */
+.hero-cta { pointer-events: none; }
+.hero-cta .btn { pointer-events: auto; }
+.hero-overlay { background: linear-gradient(180deg, rgba(3,6,15,0.25), rgba(3,6,15,0.6)); }
+
+
+/* Gallery */
+.gallery-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--secondary-color);
+    background: var(--text-color);
+    transition: transform .35s cubic-bezier(.2,.9,.2,1), box-shadow .25s ease;
+}
+.gallery-card {
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+    background: var(--text-color);
+}
+.gallery-card:hover .gallery-img {
+    transform: scale(1.06);
+    box-shadow: 0 18px 40px rgba(123,63,0,0.18);
+}
+
+/* Temple-specific button (outline) */
+.btn-outline-temple {
+    color: var(--text-color) !important;
+    background: transparent !important;
+    border: 2px solid var(--accent-color) !important;
+}
+.btn-outline-temple:hover {
+    background: var(--accent-color) !important;
+    color: var(--secondary-color) !important;
+}
+
+/* Accordion temple styling to override Bootstrap defaults */
+.accordion-item.temple { background: transparent; }
+.accordion-button.temple {
+    background: var(--primary-color) !important;
+    color: var(--secondary-color) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+.accordion-button.temple.collapsed {
+    background: var(--primary-color) !important;
+    color: var(--secondary-color) !important;
+}
+.accordion-body.temple {
+    background: transparent !important;
+    color: var(--text-color) !important;
+}
+
+/* Subtle entrance animations */
+.fade-up { opacity: 0; transform: translateY(10px); animation: fadeUp .7s forwards; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+
+/* Footer */
+.footer-custom {
+    background: var(--primary-color);
+    color: var(--secondary-color);
+    padding: 28px 0;
+    border-top: 3px solid var(--secondary-color);
+    font-family: var(--heading-font);
+}
+.footer-custom p { margin: 0; opacity: .95; }
+
+
+/* Utility spacing tweaks */
+.section { padding: 56px 0; }
+
+/* Decorative border utility */
+.decorative-border {
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    padding: 16px;
+    background: var(--text-color);
+}
+
+/* Map container styling */
+.map-container { height: 560px; width: 100%; border-radius: 8px; overflow: hidden; }
+
+/* Calendar styles */
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.calendar-day { min-height: 80px; padding: 8px; border-radius: 8px; background: transparent; border: 1px solid rgba(0,0,0,0.04); }
+.calendar-day .badge-event { background: var(--secondary-color); color: var(--primary-color); padding: 2px 6px; border-radius: 6px; font-size: 12px; }
+
+/* small screens tweak */
+@media (max-width: 576px) {
+    .gallery-img { height: 160px; }
+}
+
+/* Image modal / lightbox */
+.image-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2,6,12,0.75);
+    z-index: 1050;
+    padding: 20px;
+}
+.image-modal-content {
+    width: 100%;
+    max-width: 980px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+.modal-close { position: absolute; right: 30px; top: 28px; }
+.btn-close-white { filter: invert(1) brightness(1.2); }
